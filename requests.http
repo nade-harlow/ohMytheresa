@@ -1,0 +1,160 @@
+### APIs
+
+@baseUrl = http://localhost:8484
+
+### ============================================
+### CATALOG ENDPOINTS
+### ============================================
+
+### Get all products (paginated)
+GET {{baseUrl}}/catalog
+
+### Get all products with pagination
+GET {{baseUrl}}/catalog?offset=0&limit=5
+
+### Get products with offset
+GET {{baseUrl}}/catalog?offset=2&limit=3
+
+### Filter products by category (Clothing)
+GET {{baseUrl}}/catalog?category=CLOTHING
+
+### Filter products by category (Shoes)
+GET {{baseUrl}}/catalog?category=SHOES
+
+### Filter products by category (Accessories)
+GET {{baseUrl}}/catalog?category=ACCESSORIES
+
+### Filter products by price less than
+GET {{baseUrl}}/catalog?priceLessThan=15
+
+### Filter products by category and price
+GET {{baseUrl}}/catalog?category=CLOTHING&priceLessThan=20
+
+### Filter shoes under $10
+GET {{baseUrl}}/catalog?category=SHOES&priceLessThan=10
+
+### Test pagination with max limit exceeded
+GET {{baseUrl}}/catalog?limit=150
+
+### Test pagination with min limit
+GET {{baseUrl}}/catalog?limit=1
+
+### Test pagination with negative offset (should default to 0)
+GET {{baseUrl}}/catalog?offset=-5
+
+### Test pagination with invalid limit (should default to 10)
+GET {{baseUrl}}/catalog?limit=invalid
+
+### ============================================
+### PRODUCT DETAILS ENDPOINTS
+### ============================================
+
+### Get product details - PROD001 (Clothing)
+GET {{baseUrl}}/catalog/PROD001
+
+### Get product details - PROD002 (Shoes)
+GET {{baseUrl}}/catalog/PROD002
+
+### Get product details - PROD003 (Accessories)
+GET {{baseUrl}}/catalog/PROD003
+
+### Get product details - PROD004 (Clothing)
+GET {{baseUrl}}/catalog/PROD004
+
+### Get product details - PROD005 (Accessories)
+GET {{baseUrl}}/catalog/PROD005
+
+### Get product details - PROD006 (Shoes)
+GET {{baseUrl}}/catalog/PROD006
+
+### Get product details - PROD007 (Clothing)
+GET {{baseUrl}}/catalog/PROD007
+
+### Get product details - PROD008 (Accessories)
+GET {{baseUrl}}/catalog/PROD008
+
+### Get product details - Non-existent product (should return 404)
+GET {{baseUrl}}/catalog/NONEXISTENT
+
+### ============================================
+### CATEGORIES ENDPOINTS
+### ============================================
+
+### Get all categories
+GET {{baseUrl}}/categories
+
+### Create new category
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "code": "ELECTRONICS",
+  "name": "Electronics"
+}
+
+### Create another category
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "code": "SPORTSWEAR",
+  "name": "Sportswear"
+}
+
+### Create category with missing code (should fail)
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Missing Code"
+}
+
+### Create category with missing name (should fail)
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "code": "MISSING_NAME"
+}
+
+### Create category with invalid JSON (should fail)
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+invalid json
+
+### ============================================
+### PAGINATION & FILTERING COMBINATIONS
+### ============================================
+
+### Get first 5 accessories
+GET {{baseUrl}}/catalog?category=ACCESSORIES&limit=5
+
+### Get products with offset and price filter
+GET {{baseUrl}}/catalog?offset=0&limit=10&priceLessThan=20
+
+### Get second page of cheap clothing items
+GET {{baseUrl}}/catalog?offset=3&limit=3&category=CLOTHING&priceLessThan=20
+
+### Get all products sorted by price (limit to under 15)
+GET {{baseUrl}}/catalog?priceLessThan=15&limit=100
+
+### ============================================
+### EDGE CASES
+### ============================================
+
+### Empty category code (should ignore filter)
+GET {{baseUrl}}/catalog?category=
+
+### Zero price filter (should ignore filter)
+GET {{baseUrl}}/catalog?priceLessThan=0
+
+### Very large offset
+GET {{baseUrl}}/catalog?offset=999999
+
+### Limit with decimal (invalid, should default)
+GET {{baseUrl}}/catalog?limit=5.5
+
+### Multiple filters with invalid values
+GET {{baseUrl}}/catalog?category=INVALID&priceLessThan=abc&offset=xyz
+
